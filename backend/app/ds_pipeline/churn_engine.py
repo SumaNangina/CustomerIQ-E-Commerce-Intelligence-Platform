@@ -210,7 +210,7 @@ def run_churn_prediction(
         min_samples_leaf=4,
         class_weight="balanced",
         random_state=42,
-        n_jobs=-1,
+        n_jobs=1,
     )
     rf_model.fit(X_train, y_train)
     rf_probs = rf_model.predict_proba(X_val)[:, 1]
