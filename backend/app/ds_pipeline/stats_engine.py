@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
 from scipy import stats
 from typing import Dict, Any, List, Optional, Tuple
 
@@ -55,6 +54,8 @@ def compute_statistical_analysis(
     """
     if df.empty:
         raise ValueError("Cannot run statistical analysis on an empty dataset.")
+
+    import statsmodels.api as sm
 
     ref_date = df["InvoiceDate"].max() + pd.Timedelta(days=1)
 

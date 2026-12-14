@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-import shap
 from typing import Dict, Any, List, Tuple
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -16,7 +15,6 @@ from sklearn.metrics import (
     roc_curve,
     precision_recall_curve,
 )
-from xgboost import XGBClassifier
 
 FEATURE_COLS = [
     "recency_days",
@@ -155,6 +153,9 @@ def run_churn_prediction(
     """
     if df.empty:
         raise ValueError("Cannot run churn prediction on an empty dataset.")
+
+    import shap
+    from xgboost import XGBClassifier
 
     min_date = df["InvoiceDate"].min()
     max_date = df["InvoiceDate"].max()
