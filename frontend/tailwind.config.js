@@ -1,0 +1,27 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      colors: {
+        canvas: '#09090b',
+        surface: '#111114',
+        elevated: '#18181c',
+        borderSubtle: '#232329',
+        borderStrong: '#2e2e36',
+        accent: {
+          primary: '#6366f1',
+          cyan: '#22d3ee',
+          emerald: '#10b981',
+          amber: '#f59e0b',
+          rose: '#f43f5e',
+        },
+      },
+    },
+  },
+  plugins: [],
+}
